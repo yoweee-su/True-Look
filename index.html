@@ -4,47 +4,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>True-Look</title>
+    <title>True-Look | Aprende a identificar imágenes</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h2>True-Look</h2>
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#cuestionario">Cuestionario</a>
-        <a href="#aprende">Aprende</a>
-        <a href="#progreso">Mi progreso</a>
-    </nav>
-</header>
+    <header>
+        <h2>TRUE-LOOK</h2>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#cuestionario">Cuestionario</a>
+            <a href="#aprende">Aprende</a>
+        </nav>
+    </header>
 
-<section class="inicio" id="inicio">
-    <h1>¿PUEDES DISTINGUIR<br> LO REAL DE LO ARTIFICIAL?</h1>
-    <p>Pon a prueba tus habilidades para identificar imágenes y videos reales, editados o creados con inteligencia artificial.</p>
-    <a href="#cuestionario" class="boton">COMENZAR</a>
-</section>
+    <main>
+        <section class="inicio" id="inicio">
+            <h1>¿Puedes distinguir lo real de lo artificial?</h1>
+            <p>
+                Pon a prueba tu capacidad para identificar imágenes creadas
+                con inteligencia artificial, fotografías reales y fotografías
+                editadas con Photoshop.
+            </p>
+            <a class="boton" href="#cuestionario">Comenzar cuestionario</a>
+        </section>
 
-<section id="cuestionario">
-    <h2>Cuestionario</h2>
-    <p>Demuestra qué tan bien identificas el contenido digital.</p>
-    <div id="preguntas"></div>
-</section>
+        <section id="cuestionario">
+            <h2>Cuestionario True-Look</h2>
+            <p>Observa cada imagen, selecciona una respuesta y explica por qué la elegiste.</p>
 
-<section id="aprende">
-    <h2>Centro de aprendizaje</h2>
-    <p>Aquí encontrarás videos para mejorar tus habilidades.</p>
-</section>
+            <div class="progreso-contenedor">
+                <p id="contador">Pregunta 1 de 15</p>
+                <div class="barra-fondo">
+                    <div class="barra" id="barra"></div>
+                </div>
+            </div>
 
-<section id="progreso">
-    <h2>Mi progreso</h2>
-    <p>Aquí podrás consultar tus resultados.</p>
-</section>
+            <div id="preguntas"></div>
+        </section>
 
-<footer>
-    True-Look | Aprende a identificar la realidad digital.
-</footer>
+        <section id="aprende">
+            <h2>¿Cómo reconocer una imagen?</h2>
+            <div class="aprende-contenedor">
+                <article>
+                    <h3>Inteligencia artificial</h3>
+                    <p>Observa si existen detalles extraños, formas poco naturales o elementos que no parecen tener coherencia.</p>
+                </article>
+                <article>
+                    <h3>Fotografía real</h3>
+                    <p>Presta atención a la iluminación, las sombras, las texturas y los detalles del entorno.</p>
+                </article>
+                <article>
+                    <h3>Photoshop</h3>
+                    <p>Busca cambios en el fondo, bordes poco naturales, diferencias de iluminación o elementos añadidos.</p>
+                </article>
+            </div>
+        </section>
+    </main>
 
-<script src="script.js"></script>
+    <footer>
+        <p>True-Look © 2026 | Aprende a observar antes de creer.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
