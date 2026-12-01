@@ -1,237 +1,494 @@
-// TRUE-LOOK - Cuestionario interactivo
+
+// ==========================================
+// TRUE-LOOK - CUESTIONARIO Y RESULTADOS
+// ==========================================
 
 const preguntas = [
-    { imagen: "bad-funny-photoshop-fails-01-633b6d5dbb71f__700.jpg", respuesta: "photoshop", explicacion: "Esta imagen presenta señales que pueden indicar una edición digital. Observa los elementos añadidos y cómo se integran con el resto de la fotografía." },
-    { imagen: "images (7).jpeg", respuesta: "ia", explicacion: "Las imágenes generadas con IA pueden presentar detalles poco naturales en las formas, texturas o elementos de la escena." },
-    { imagen: "Z25IJ4D5B5C35FXQAB36CR5ZD4.png", respuesta: "real", explicacion: "Una fotografía real captura una escena mediante una cámara. Conviene observar la iluminación, las sombras y los detalles del entorno." },
-    { imagen: "images (6).jpeg", respuesta: "photoshop", explicacion: "En una imagen editada se pueden añadir, quitar o modificar elementos. Observa los bordes y la iluminación de cada objeto." },
-    { imagen: "Machu_Picchu,_Peru_(2018).jpg", respuesta: "real", explicacion: "Las fotografías reales muestran lugares y escenas capturados con una cámara. Observa los detalles del paisaje y la iluminación." },
-    { imagen: "images (5).jpeg", respuesta: "ia", explicacion: "La IA puede crear imágenes muy convincentes. Para analizarlas, observa las texturas, las proporciones y los detalles pequeños." },
-    { imagen: "images (4).jpeg", respuesta: "photoshop", explicacion: "Las ediciones digitales pueden producir diferencias entre los objetos y el fondo. Presta atención a las sombras y los bordes." },
-    { imagen: "3ab07b7a77284d1b8c17355d4ed4882f.jpg", respuesta: "real", explicacion: "En una fotografía real es útil observar la coherencia de la luz, las sombras y las texturas." },
-    { imagen: "images (3).jpeg", respuesta: "ia", explicacion: "Algunas imágenes creadas con IA presentan detalles extraños o inconsistencias. Es importante revisar toda la imagen." },
-    { imagen: "animal-3237908_640.jpg", respuesta: "real", explicacion: "Las fotografías de animales pueden mostrar texturas, iluminación y detalles propios de una captura fotográfica." },
-    { imagen: "images (1).jpeg", respuesta: "photoshop", explicacion: "Una imagen editada puede contener elementos modificados. Observa si todos los componentes parecen pertenecer a la misma escena." },
-    { imagen: "images (2).jpeg", respuesta: "ia", explicacion: "Las imágenes generadas por IA pueden tener detalles visuales que no siguen completamente la lógica de la realidad." },
-    { imagen: "6252fcacd3576.r_d.892-696.jpeg", respuesta: "real", explicacion: "Para reconocer una fotografía real, analiza la iluminación, las sombras, las texturas y la coherencia de la escena." },
-    { imagen: "Shrimp-Jesus.webp", respuesta: "ia", explicacion: "Las imágenes creadas con IA pueden combinar elementos de manera inesperada. Observa si la escena tiene detalles poco habituales." },
-    { imagen: "images.jpeg", respuesta: "photoshop", explicacion: "En las imágenes editadas pueden aparecer diferencias de iluminación, bordes o proporciones entre los elementos." }
+    {
+        imagen: "bad-funny-photoshop-fails-01-633b6d5dbb71f__700.jpg",
+        respuesta: "Editado con Photoshop",
+        categoria: "Photoshop"
+    },
+    {
+        imagen: "images (7).jpeg",
+        respuesta: "IA",
+        categoria: "IA"
+    },
+    {
+        imagen: "Z25IJ4D5B5C35FXQAB36CR5ZD4.png",
+        respuesta: "IA",
+        categoria: "IA"
+    },
+    {
+        imagen: "images (6).jpeg",
+        respuesta: "Real",
+        categoria: "Real"
+    },
+    {
+        imagen: "Machu_Picchu,_Peru_(2018).jpg",
+        respuesta: "Real",
+        categoria: "Real"
+    },
+    {
+        imagen: "images (5).jpeg",
+        respuesta: "Editado con Photoshop",
+        categoria: "Photoshop"
+    },
+    {
+        imagen: "images (4).jpeg",
+        respuesta: "IA",
+        categoria: "IA"
+    },
+    {
+        imagen: "3ab07b7a77284d1b8c17355d4ed4882f.jpg",
+        respuesta: "Editado con Photoshop",
+        categoria: "Photoshop"
+    },
+    {
+        imagen: "images (3).jpeg",
+        respuesta: "IA",
+        categoria: "IA"
+    },
+    {
+        imagen: "animal-3237908_640.jpg",
+        respuesta: "Real",
+        categoria: "Real"
+    },
+    {
+        imagen: "images (1).jpeg",
+        respuesta: "IA",
+        categoria: "IA"
+    },
+    {
+        imagen: "images (2).jpeg",
+        respuesta: "Editado con Photoshop",
+        categoria: "Photoshop"
+    },
+    {
+        imagen: "6252fcacd3576.r_d.892-696.jpeg",
+        respuesta: "Real",
+        categoria: "Real"
+    },
+    {
+        imagen: "Shrimp-Jesus.webp",
+        respuesta: "IA",
+        categoria: "IA"
+    },
+    {
+        imagen: "images.jpeg",
+        respuesta: "Editado con Photoshop",
+        categoria: "Photoshop"
+    }
 ];
 
-const nombres = {
-    ia: "Inteligencia artificial",
-    real: "Fotografía real",
-    photoshop: "Editada con Photoshop"
-};
+// ==========================================
+// VARIABLES
+// ==========================================
 
 let indice = 0;
-let respuestasUsuario = [];
 let seleccion = "";
+let respuestasUsuario = [];
 
 const contenedor = document.getElementById("preguntas");
-const contador = document.getElementById("contador");
-const barra = document.getElementById("barra");
+
+const opciones = [
+    "IA",
+    "Real",
+    "Editado con Photoshop"
+];
+
+// ==========================================
+// MOSTRAR PREGUNTAS
+// ==========================================
 
 function mostrarPregunta() {
-    seleccion = "";
 
     if (indice >= preguntas.length) {
         mostrarResultados();
         return;
     }
 
+    seleccion = "";
+
     const pregunta = preguntas[indice];
 
-    contador.textContent = `Pregunta ${indice + 1} de ${preguntas.length}`;
-    barra.style.width = `${(indice / preguntas.length) * 100}%`;
-
     contenedor.innerHTML = `
-        <div class="pregunta">
-            <h3>Observa la imagen y selecciona una opción:</h3>
-            <img class="imagen-pregunta" src="imagenes/${pregunta.imagen}" alt="Imagen de la pregunta ${indice + 1}">
+        <div class="pregunta-contenedor">
+
+            <h2>Pregunta ${indice + 1} de ${preguntas.length}</h2>
+
+            <img
+                src="imagenes/${pregunta.imagen}"
+                alt="Imagen del cuestionario"
+                class="imagen-pregunta"
+            >
+
+            <h3>¿Cómo clasificarías esta imagen?</h3>
 
             <div class="opciones">
-                <button type="button" data-opcion="ia">Inteligencia artificial (IA)</button>
-                <button type="button" data-opcion="real">Fotografía real</button>
-                <button type="button" data-opcion="photoshop">Editada con Photoshop</button>
+                ${opciones.map(opcion => `
+                    <button
+                        type="button"
+                        class="opcion"
+                        onclick="seleccionarRespuesta(this, '${opcion}')"
+                    >
+                        ${opcion}
+                    </button>
+                `).join("")}
             </div>
 
-            <div id="zonaJustificacion"></div>
-            <p id="aviso" class="aviso"></p>
+            <div id="justificacion" style="display:none;">
+
+                <h3>¿Por qué elegiste esta opción?</h3>
+
+                <textarea
+                    id="textoJustificacion"
+                    placeholder="Escribe aquí tu explicación..."
+                    rows="4"
+                ></textarea>
+
+                <button
+                    type="button"
+                    onclick="guardarRespuesta()"
+                >
+                    Confirmar respuesta
+                </button>
+
+            </div>
+
         </div>
     `;
-
-    const botones = contenedor.querySelectorAll(".opciones button");
-
-    botones.forEach(boton => {
-        boton.addEventListener("click", () => {
-            seleccion = boton.dataset.opcion;
-
-            botones.forEach(b => b.classList.remove("seleccionada"));
-            boton.classList.add("seleccionada");
-
-            document.getElementById("zonaJustificacion").innerHTML = `
-                <div class="justificacion">
-                    <h3>¿Por qué elegiste esta opción?</h3>
-                    <p>Escribe qué detalles de la imagen te hicieron elegirla.</p>
-                    <textarea id="explicacionUsuario" rows="4" placeholder="Escribe aquí tu explicación..."></textarea>
-                    <button type="button" id="enviarRespuesta">Confirmar respuesta</button>
-                </div>
-            `;
-
-            document.getElementById("enviarRespuesta").addEventListener("click", guardarRespuesta);
-        });
-    });
 }
+
+// ==========================================
+// SELECCIONAR RESPUESTA
+// ==========================================
+
+function seleccionarRespuesta(boton, respuesta) {
+
+    seleccion = respuesta;
+
+    document.querySelectorAll(".opcion").forEach(opcion => {
+        opcion.classList.remove("seleccionada");
+    });
+
+    boton.classList.add("seleccionada");
+
+    document.getElementById("justificacion").style.display = "block";
+}
+
+// ==========================================
+// GUARDAR RESPUESTA Y JUSTIFICACIÓN
+// ==========================================
 
 function guardarRespuesta() {
-    const campo = document.getElementById("explicacionUsuario");
-    const texto = campo.value.trim();
-    const aviso = document.getElementById("aviso");
 
-    if (!seleccion) {
-        aviso.textContent = "Primero selecciona una opción.";
+    if (seleccion === "") {
+        alert("Primero selecciona una opción.");
         return;
     }
 
-    if (texto.length < 5) {
-        aviso.textContent = "Escribe una explicación de al menos 5 caracteres.";
+    const texto = document.getElementById("textoJustificacion").value.trim();
+
+    if (texto === "") {
+        alert("Escribe por qué elegiste esa opción.");
         return;
     }
 
-    const correcta = preguntas[indice].respuesta;
-    const acerto = seleccion === correcta;
+    const pregunta = preguntas[indice];
 
     respuestasUsuario.push({
+        imagen: pregunta.imagen,
+        categoria: pregunta.categoria,
         elegida: seleccion,
-        correcta: correcta,
+        correcta: pregunta.respuesta,
         justificacion: texto,
-        acerto: acerto
+        acerto: seleccion === pregunta.respuesta
     });
 
-    document.querySelectorAll(".opciones button").forEach(boton => {
-        boton.disabled = true;
-    });
+    // Guardar el progreso
+    localStorage.setItem(
+        "trueLookProgreso",
+        JSON.stringify(respuestasUsuario)
+    );
 
-    const zona = document.getElementById("zonaJustificacion");
+    // Pasar directamente a la siguiente pregunta.
+    // No se muestra si la respuesta fue correcta o incorrecta.
+    indice++;
 
-    zona.innerHTML = `
-        <div class="resultado">
-            <h3>${acerto ? "¡Respuesta correcta!" : "Respuesta incorrecta"}</h3>
-            <p><strong>Tu opción:</strong> ${nombres[seleccion]}</p>
-            <p><strong>Tu justificación:</strong></p>
-            <p class="justificacion-guardada"></p>
-            <p><strong>Respuesta correcta:</strong> ${nombres[correcta]}</p>
-            <p><strong>Explicación:</strong> ${preguntas[indice].explicacion}</p>
-            <button type="button" id="siguiente">
-                ${indice === preguntas.length - 1 ? "Ver resultados" : "Siguiente imagen"}
-            </button>
-        </div>
-    `;
-
-    zona.querySelector(".justificacion-guardada").textContent = texto;
-
-    document.getElementById("siguiente").addEventListener("click", () => {
-        indice++;
-        mostrarPregunta();
-    });
+    mostrarPregunta();
 }
 
+// ==========================================
+// ANALIZAR JUSTIFICACIONES
+// ==========================================
+
 function analizarJustificaciones() {
+
     const palabras = [
-        "sombra", "sombras", "luz", "iluminación",
-        "textura", "texturas", "proporción", "proporciones",
-        "bordes", "fondo", "detalles", "rostro",
-        "manos", "colores", "perspectiva", "reflejo"
+        "luz",
+        "sombras",
+        "sombra",
+        "textura",
+        "rostro",
+        "ojos",
+        "manos",
+        "dedos",
+        "fondo",
+        "detalles",
+        "proporciones",
+        "bordes",
+        "calidad",
+        "realista",
+        "artificial",
+        "pixel",
+        "deformado",
+        "iluminación",
+        "iluminacion"
     ];
 
-    const encontrados = {};
+    const conteo = {};
+
+    palabras.forEach(palabra => {
+        conteo[palabra] = 0;
+    });
 
     respuestasUsuario.forEach(respuesta => {
+
         const texto = respuesta.justificacion.toLowerCase();
 
         palabras.forEach(palabra => {
+
             if (texto.includes(palabra)) {
-                encontrados[palabra] = (encontrados[palabra] || 0) + 1;
+                conteo[palabra]++;
             }
+
         });
+
     });
 
-    return encontrados;
+    return conteo;
 }
 
+// ==========================================
+// MOSTRAR INFORME FINAL
+// ==========================================
+
 function mostrarResultados() {
-    barra.style.width = "100%";
-    contador.textContent = "Cuestionario completado";
+
+    const total = respuestasUsuario.length;
 
     const correctas = respuestasUsuario.filter(r => r.acerto).length;
-    const incorrectas = respuestasUsuario.length - correctas;
-    const porcentaje = Math.round((correctas / preguntas.length) * 100);
 
-    const categorias = ["ia", "real", "photoshop"];
-    let analisisCategorias = "";
+    const incorrectas = total - correctas;
+
+    const porcentaje = total > 0
+        ? Math.round((correctas / total) * 100)
+        : 0;
+
+    const categorias = ["IA", "Real", "Photoshop"];
+
+    let resultadosCategoria = "";
 
     categorias.forEach(categoria => {
-        const total = respuestasUsuario.filter(r => r.correcta === categoria).length;
-        const aciertos = respuestasUsuario.filter(r => r.correcta === categoria && r.acerto).length;
-        const porcentajeCategoria = total ? Math.round((aciertos / total) * 100) : 0;
 
-        analisisCategorias += `
-            <li><strong>${nombres[categoria]}:</strong> ${aciertos} de ${total} correctas (${porcentajeCategoria}%)</li>
+        const preguntasCategoria = respuestasUsuario.filter(
+            r => r.categoria === categoria
+        );
+
+        const aciertosCategoria = preguntasCategoria.filter(
+            r => r.acerto
+        ).length;
+
+        const cantidad = preguntasCategoria.length;
+
+        const porcentajeCategoria = cantidad > 0
+            ? Math.round((aciertosCategoria / cantidad) * 100)
+            : 0;
+
+        resultadosCategoria += `
+            <div class="resultado-categoria">
+                <h3>${categoria}</h3>
+                <p>${aciertosCategoria} de ${cantidad} respuestas correctas</p>
+                <p>Rendimiento: ${porcentajeCategoria}%</p>
+            </div>
         `;
     });
 
-    const palabras = analizarJustificaciones();
-    const ordenadas = Object.entries(palabras).sort((a, b) => b[1] - a[1]);
+    // Análisis de palabras utilizadas
+    const analisis = analizarJustificaciones();
 
-    let analisisTexto = ordenadas.length > 0
-        ? `<p><strong>Detalles que mencionaste:</strong></p>
-           <ul>${ordenadas.map(([palabra, cantidad]) => `<li>${palabra}: ${cantidad} vez/veces</li>`).join("")}</ul>
-           <p>Este análisis cuenta palabras relacionadas con pistas visuales. No interpreta completamente el significado de tus explicaciones.</p>`
-        : `<p>No se encontraron palabras clave de análisis visual en tus explicaciones. Intenta mencionar detalles como sombras, iluminación, texturas o proporciones.</p>`;
+    const palabrasEncontradas = Object.entries(analisis)
+        .filter(([palabra, cantidad]) => cantidad > 0)
+        .sort((a, b) => b[1] - a[1]);
 
+    let analisisTexto = "";
+
+    if (palabrasEncontradas.length > 0) {
+
+        analisisTexto = palabrasEncontradas
+            .slice(0, 8)
+            .map(([palabra, cantidad]) =>
+                `<li>${palabra}: ${cantidad} veces</li>`
+            )
+            .join("");
+
+    } else {
+
+        analisisTexto = "<li>No se encontraron palabras clave del análisis visual.</li>";
+
+    }
+
+    // Conclusión personalizada
     let conclusion = "";
 
     if (porcentaje >= 80) {
-        conclusion = "¡Excelente trabajo! Reconoces muchas de las características de las imágenes. Sigue practicando para fortalecer tu capacidad de observación.";
+
+        conclusion = "¡Excelente trabajo! Tienes una buena capacidad para reconocer imágenes reales, generadas con IA y editadas con Photoshop. Sigue desarrollando tu pensamiento crítico.";
+
     } else if (porcentaje >= 50) {
-        conclusion = "Tienes una buena base, pero todavía puedes mejorar. Practica observando con más atención las sombras, las texturas y los detalles.";
+
+        conclusion = "Tienes una buena base, pero todavía puedes mejorar tu capacidad para identificar imágenes manipuladas. Practica observando los detalles y comparando las características de cada imagen.";
+
     } else {
-        conclusion = "Este cuestionario te permite descubrir qué aspectos necesitas practicar. No te desanimes: aprender a distinguir imágenes requiere observación y práctica.";
+
+        conclusion = "Necesitas seguir practicando la identificación de imágenes. Presta atención a los detalles, las proporciones, la iluminación y las posibles alteraciones.";
+
     }
 
+    // Recomendaciones según las categorías
+    let recomendaciones = [];
+
+    const porcentajes = {};
+
+    categorias.forEach(categoria => {
+
+        const grupo = respuestasUsuario.filter(
+            r => r.categoria === categoria
+        );
+
+        const aciertos = grupo.filter(r => r.acerto).length;
+
+        porcentajes[categoria] = grupo.length > 0
+            ? Math.round((aciertos / grupo.length) * 100)
+            : 0;
+
+    });
+
+    const categoriaDebil = categorias.reduce((menor, actual) =>
+        porcentajes[actual] < porcentajes[menor] ? actual : menor
+    );
+
+    if (categoriaDebil === "IA") {
+        recomendaciones.push("Practica identificando señales de imágenes generadas con inteligencia artificial.");
+    }
+
+    if (categoriaDebil === "Real") {
+        recomendaciones.push("Observa fotografías auténticas y aprende a reconocer sus detalles naturales.");
+    }
+
+    if (categoriaDebil === "Photoshop") {
+        recomendaciones.push("Aprende a detectar cambios en los bordes, las sombras, las proporciones y las texturas.");
+    }
+
+    recomendaciones.push("Compara los detalles de una imagen antes de decidir si es auténtica o manipulada.");
+    recomendaciones.push("No compartas imágenes dudosas sin verificar su origen.");
+    recomendaciones.push("Recuerda que observar una imagen no siempre permite confirmar su autenticidad.");
+
     contenedor.innerHTML = `
-        <div class="resultado">
-            <h2>Tu informe True-Look</h2>
-            <h3>Resultado general</h3>
-            <p><strong>Respuestas correctas:</strong> ${correctas}</p>
-            <p><strong>Respuestas incorrectas:</strong> ${incorrectas}</p>
-            <p><strong>Precisión:</strong> ${porcentaje}%</p>
+        <div class="informe-final">
+
+            <h2>¡Cuestionario terminado!</h2>
+
+            <h3>Tu informe de True-Look</h3>
+
+            <div class="resumen-resultados">
+
+                <div>
+                    <h2>${porcentaje}%</h2>
+                    <p>Resultado general</p>
+                </div>
+
+                <div>
+                    <h2>${correctas}</h2>
+                    <p>Respuestas correctas</p>
+                </div>
+
+                <div>
+                    <h2>${incorrectas}</h2>
+                    <p>Respuestas incorrectas</p>
+                </div>
+
+            </div>
+
             <h3>Rendimiento por categoría</h3>
-            <ul>${analisisCategorias}</ul>
-            <h3>Análisis de tus explicaciones</h3>
-            ${analisisTexto}
-            <h3>Conclusión personalizada</h3>
+
+            ${resultadosCategoria}
+
+            <h3>Análisis de tus justificaciones</h3>
+
+            <p>
+                Estas son algunas palabras relacionadas con el análisis
+                visual que utilizaste en tus explicaciones:
+            </p>
+
+            <ul>
+                ${analisisTexto}
+            </ul>
+
+            <p>
+                Este análisis se basa en palabras clave de tus respuestas;
+                no representa una evaluación automática del significado
+                completo de tus explicaciones.
+            </p>
+
+            <h3>Conclusión</h3>
+
             <p>${conclusion}</p>
-            <button type="button" id="reiniciar">Volver a comenzar</button>
+
+            <h3>Aspecto que debes mejorar</h3>
+
+            <p>
+                Tu categoría con menor rendimiento fue:
+                <strong>${categoriaDebil}</strong>.
+            </p>
+
+            <h3>Recomendaciones</h3>
+
+            <ul>
+                ${recomendaciones.map(r => `<li>${r}</li>`).join("")}
+            </ul>
+
+            <button type="button" onclick="reiniciar()">
+                Volver a comenzar
+            </button>
+
         </div>
     `;
 
-    localStorage.setItem("trueLookProgreso", JSON.stringify({
-        correctas,
-        incorrectas,
-        porcentaje,
-        respuestas: respuestasUsuario
-    }));
-
-    document.getElementById("reiniciar").addEventListener("click", reiniciar);
+    localStorage.setItem(
+        "trueLookProgreso",
+        JSON.stringify(respuestasUsuario)
+    );
 }
+
+// ==========================================
+// REINICIAR CUESTIONARIO
+// ==========================================
 
 function reiniciar() {
+
     indice = 0;
-    respuestasUsuario = [];
     seleccion = "";
+    respuestasUsuario = [];
+
+    localStorage.removeItem("trueLookProgreso");
+
     mostrarPregunta();
 }
+
+// ==========================================
+// INICIAR TRUE-LOOK
+// ==========================================
 
 mostrarPregunta();
