@@ -165,7 +165,69 @@ function mostrarPregunta() {
     });
 }
 
+
 function guardarRespuesta() {
+    const campo = document.getElementById("explicacionUsuario");
+    const texto = campo.value.trim();
+    const aviso = document.getElementById("aviso");
+
+    if (!seleccion) {
+        aviso.textContent = "Primero selecciona una opción.";
+        return;
+    }
+
+    if (texto.length < 5) {
+        aviso.textContent = "Escribe una explicación de al menos 5 caracteres.";
+        return;
+    }
+
+    const correcta = preguntas[indice].respuesta;
+    const acerto = seleccion === correcta;
+
+    // Guardamos exactamente la respuesta escrita por el usuario.
+    respuestasUsuario.push({
+        elegida: seleccion,
+        correcta: correcta,
+        justificacion: texto,
+        acerto: acerto
+    });
+
+    // Bloqueamos las opciones.
+    document.querySelectorAll(".opciones button").forEach(boton => {
+        boton.disabled = true;
+    });
+
+    // Mostramos el resultado sin volver a crear la pregunta.
+    const zona = document.getElementById("zonaJustificacion");
+
+    zona.innerHTML = `
+        <div class="resultado">
+            <h3>${acerto ? "¡Respuesta correcta!" : "Respuesta incorrecta"}</h3>
+
+            <p><strong>Tu opción:</strong> ${nombres[seleccion]}</p>
+
+            <p><strong>Tu justificación:</strong></p>
+            <p class="justificacion-guardada"></p>
+
+            <p><strong>Respuesta correcta:</strong> ${nombres[correcta]}</p>
+
+            <p><strong>Explicación:</strong> ${preguntas[indice].explicacion}</p>
+
+            <button type="button" id="siguiente">
+                ${indice === preguntas.length - 1 ? "Ver resultados" : "Siguiente imagen"}
+            </button>
+        </div>
+    `;
+
+    // Insertamos el texto original sin interpretarlo como HTML.
+    zona.querySelector(".justificacion-guardada").textContent = texto;
+
+    document.getElementById("siguiente").addEventListener("click", () => {
+        indice++;
+        mostrarPregunta();
+    });
+}
+
     const texto = document.getElementById("explicacionUsuario").value.trim();
     const aviso = document.getElementById("aviso");
 
